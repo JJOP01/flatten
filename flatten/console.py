@@ -6,7 +6,7 @@ from .unpack import unpack
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="flatten", description="Create and restore readable directory snapshots.")
+    parser = argparse.ArgumentParser(prog="flatten", description="roll up repos into single files .flat")
 
     commands = parser.add_subparsers(dest="command", required=True,)
 

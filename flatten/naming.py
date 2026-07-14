@@ -7,11 +7,7 @@ FLAT_SUFFIX = "-flat"
 
 def get_cannon_name(path: Path) -> str:
     """ return cannonical project name """
-    name = path.resolve().name
-    if name.endswith(FLAT_SUFFIX):
-        name = name.removesuffix(FLAT_SUFFIX)
-    return name
-
+    return path.resolve.name.removesuffix(FLAT_SUFFIX)
 
 def snapshot_directory(directory: Path) -> Path:
     """ dir/ -> dir.flat, dir-flat/ -> dir.flat """
