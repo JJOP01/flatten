@@ -13,10 +13,9 @@ def write_snapshot(files: Iterable[SnapshotFile]) -> str:
     sections = ["<snapshot>\n"]
 
     for file in files:
-        sections.append(f'<file path="{file.path.as_posix()}">\n')
+        sections.append(f'<file path="{file.path.as_posix()}" chars="{len(file.content)}">\n')
         sections.append(file.content)
-        sections.append("" if file.content.endswith("\n") else "\n")
-        sections.append("</file>\n")
+        sections.append("\n</file>\n")
 
     sections.append("</snapshot>\n")
     return "".join(sections)
@@ -40,19 +39,31 @@ def read_snapshot(text: str) -> list[SnapshotFile]:
             break
 
         path_start = opening_start + len('<file path="')
-        path_end = text.find('">\n', path_start)
+        path_end = text.find('" chars="', path_start)
         if path_end == -1:
             raise ValueError("Invalid file opening tag.")
 
         relative_path = text[path_start:path_end]
-        content_start = path_end + len('">\n')
-        content_end = text.find("</file>\n", content_start)
+        chars_start = path_end + len('" chars="')
+        chars_end = text.find('">\n', chars_start)
+        if chars_end == -1:
+            raise ValueError(f"Invalid file opening tag for {relative_path}")
 
-        if content_end == -1:
+        try:
+            char_count = int(text[chars_start:chars_end])
+        except ValueError as error:
+            raise ValueError(f"Invalid character count for {relative_path}") from error
+
+        content_start = chars_end + len('">\n')
+        content_end = content_start + char_count
+        closing_tag = "\n</file>\n"
+
+        if content_end > snapshot_end:
+            raise ValueError(f"Truncated content for {relative_path}")
+        if not text.startswith(closing_tag, content_end):
             raise ValueError(f"Missing closing tag for {relative_path}")
 
-        content = text[content_start:content_end]
-        files.append(SnapshotFile(PurePosixPath(relative_path), content.removesuffix("\n")))
-        position = content_end + len("</file>\n")
+        files.append(SnapshotFile(PurePosixPath(relative_path), text[content_start:content_end]))
+        position = content_end + len(closing_tag)
 
     return files
