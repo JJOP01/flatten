@@ -40,4 +40,3 @@ def _attribute(tag: str, name: str) -> str:
     start = tag.index(prefix) + len(prefix)
     end = tag.index('"', start)
     return tag[start:end]
-    
