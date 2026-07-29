@@ -5,6 +5,7 @@ tool for flattening repo into one file, easy for LLM reading but also piecing to
 # deployment #
 
 cd flatten/
+
 py -m pip install -e .
 - adds "flatten" executable to PATH
 
