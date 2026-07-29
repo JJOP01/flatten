@@ -7,7 +7,6 @@ from .filesystem import pack_file, restore_file
 def main() -> None:
     parser = argparse.ArgumentParser(prog="flatten")
     commands = parser.add_subparsers(dest="command", required=True)
-
     pack = commands.add_parser("pack")
     pack.add_argument("source", type=Path)
     pack.add_argument("destination", type=Path, nargs="?")
