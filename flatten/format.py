@@ -8,7 +8,7 @@ def write(snapshot: Snapshot) -> str:
     lines = [f'<snapshot root="{snapshot.root}" version="{snapshot.version}">\n\n']
 
     for path, content in snapshot.files.items():
-        lines.append(f'<file path="{path}>\n')
+        lines.append(f'<file path="{path}">\n')
         lines.append(content)
         if not content.endswith("\n"):
             lines.append("\n")
@@ -22,7 +22,7 @@ def read(text: str) -> Snapshot:
     
     root = _attribute(header, "root")
     version = int(_attribute(header, "version"))
-    snapshot = Snapshot(root=root, version=version)
+    snapshot = Snapshot(root=root, files={}, version=version)
 
     text = text.lstrip("\n")
     while text:

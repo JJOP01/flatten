@@ -10,5 +10,5 @@ py -m pip install -e .
 
 # usage #
 
-flatten pack stw
-flatten unpack stw.flat
+flatten example/
+flatten restore example.flat

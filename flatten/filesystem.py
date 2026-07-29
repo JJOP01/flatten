@@ -29,7 +29,7 @@ def restore(snapshot: Snapshot, folder: Path) -> None:
         destination.write_text(content, encoding="utf-8")
 
         
-def restore_file(source: Path) -> Path:
+def restore_file(source: Path, destination: Path | None = None) -> Path:
     snapshot = read(source.read_text(encoding="utf-8"))
     destination = find_available_directory(source.parent / snapshot.root)
     restore(snapshot, destination)
